@@ -1,0 +1,31 @@
+#!/bin/bash
+#############################
+#SBATCH -J logpv8b
+#SBATCH -p gpu
+#SBATCH --gres=gpu:V100G32:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### v8 HPO, reduced scope (after 3d10h screening of the 128ch half) ######
+# stage 1: finish the 128ch grid (2 records left: nr64_cut5.0 splits 1,2;
+#          split 0 is already in v8hpo_results.jsonl and is skipped)
+python -u v8hpo.py --device cuda --backend e3nn \
+    --only 128ch_nr64_cut5.0 --splits 0 1 2 \
+    --results v8hpo_results.jsonl
+
+# stage 2: 256ch restricted to the n_radial=32 sweet spot, cutoffs 3.5/4.0
+#          (cutoff axis proved flat in the 128ch half; nr64 proved unstable)
+python -u v8hpo.py --device cuda --backend e3nn \
+    --only 256ch_nr32_cut3.5 256ch_nr32_cut4.0 --splits 0 1 2 \
+    --results v8hpo_results.jsonl
+
+date

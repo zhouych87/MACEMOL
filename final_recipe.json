@@ -1,0 +1,76 @@
+{
+  "reported_recipe": {
+    "correlation_order_kappa": 4,
+    "interaction_blocks_T": 4,
+    "nominal_body_order": 341,
+    "hidden_irreps": "128x0e + 128x1o + 128x2e",
+    "lmax": 2,
+    "n_radial": 16,
+    "radial_hidden": 256,
+    "radial_basis": "bessel",
+    "cutoff_angstrom": 3.5,
+    "pooling": "gated",
+    "descriptor_dimension": 128,
+    "readout_variant": "pretrained/gated"
+  },
+  "pretraining": {
+    "steps": 3000,
+    "batch_size": 32,
+    "conformers_per_molecule": 3,
+    "optimizer": "Adam, cosine 1e-3 -> 1e-5",
+    "early_stopping": "patience 6 evaluations, best validation checkpoint restored",
+    "validation_molecules_carved": 1024,
+    "weight_init_seed": "split_seed + 1",
+    "split_seed_range": [
+      0,
+      9
+    ],
+    "split_protocol": "train_test_split(test_size=0.1, random_state=split_seed)"
+  },
+  "downstream_regressor": {
+    "model": "XGBRegressor",
+    "n_estimators": 2400,
+    "learning_rate": 0.01,
+    "max_depth": 7,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "random_state": 0
+  },
+  "selection_rule": {
+    "fixed_before_inspection": true,
+    "primary": "mean OPERA test RMSE over ten retraining splits",
+    "tiebreak": "within one pooled SD: mean SAMPL6 RMSE, then mean SAMPL9 RMSE",
+    "ensembles_reported_separately": true
+  },
+  "reported_results": {
+    "opera_rmse_mean": 0.4208,
+    "opera_rmse_sd": 0.0134,
+    "opera_r2_mean": 0.9492,
+    "opera_r2_sd": 0.0027,
+    "sampl6_mean_per_split_rmse": 0.3073,
+    "sampl6_mean_per_split_rmse_sd": 0.0662,
+    "sampl9_mean_per_split_rmse": 0.9071,
+    "sampl9_mean_per_split_rmse_sd": 0.0398,
+    "sampl6_ensemble_rmse": 0.2788,
+    "sampl9_ensemble_rmse": 0.8969
+  },
+  "source_files": {
+    "backbone_config": "code/finalminimax/train_eval_v7d_10split.py (CFG)",
+    "tree_configs": "code/finalminimax/tree_sweep_finalminimax.py (xgb_l2n2400)",
+    "selection": "code/finalminimax/select_final_recipe.py",
+    "reported_cell_log": "logs/hpo_tree_joint_results.jsonl",
+    "backbone_log": "logs/v7d_corr4_results.jsonl",
+    "summary": "logs/finalminimax/finalminimax_summary.json"
+  },
+  "weights": {
+    "included": false,
+    "reason": "each .pt checkpoint is ~745 MB, above the GitHub 100 MB per-file limit",
+    "regenerate_with": "code/job_scripts/rmaceval_corr4 (backbone) then code/job_scripts/rmaceval_joint (tree sweep)",
+    "checkpoint_manifests": [
+      "logs/finalminimax/ckpt_identity.json",
+      "logs/finalminimax/ckpt_inventory.json",
+      "logs/finalminimax/ckpt_corr4_900.txt",
+      "logs/finalminimax/ckpt_corr4_900_provenance.json"
+    ]
+  }
+}

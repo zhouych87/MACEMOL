@@ -1,0 +1,26 @@
+#!/bin/bash
+#############################
+#SBATCH -J macehpotree3
+#SBATCH -p gpu
+#SBATCH --gres=gpu:V100G32:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### HPO round-2: tree configs pushed past the round-1 winner ######
+# 3 new configs x 3 variants x all 10 splits on the frozen checkpoints,
+# paired against v7d_steps3000 + hpo_tree_results/val (xgb_lr02n1200)
+python -u hpo_tree_sweep.py --device cuda \
+    --splits 0 1 2 3 4 5 6 7 8 9 \
+    --trees xgb_l2n2400 xgb_d9n1200 xgb_reg2 \
+    --results hpo_tree_r2_results.jsonl
+
+date

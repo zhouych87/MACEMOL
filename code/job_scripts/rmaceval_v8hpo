@@ -1,0 +1,25 @@
+#!/bin/bash
+#############################
+#SBATCH -J macev8hpo
+#SBATCH -p gpu
+#SBATCH --gres=gpu:V100G32:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=10
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### v8 structural HPO: hidden_irreps x n_radial x cutoff grid ######
+# 18 configs x splits 0-2 screening (paired vs corr4|xgb_l2n2400|gated);
+# winner to be completed to 10 splits with --only later
+python -u v8hpo.py --device cuda --backend e3nn \
+    --splits 0 1 2 \
+    --results v8hpo_results.jsonl
+
+date

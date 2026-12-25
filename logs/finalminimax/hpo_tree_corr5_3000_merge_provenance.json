@@ -1,0 +1,115 @@
+{
+  "source": "splits 0-4 from the first file, splits 5-9 from the second file",
+  "mixed_cards_inside_cell": true,
+  "stopped_job": false,
+  "n_records": 90,
+  "splits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "trees": [
+    "xgb_base",
+    "xgb_l2n2400",
+    "xgb_lr02n1200"
+  ],
+  "variants": [
+    "pretrained/all-concat",
+    "pretrained/gated",
+    "pretrained/norm+att"
+  ],
+  "overlap_cross_check": {
+    "n_common_records": 9,
+    "splits": [
+      4
+    ],
+    "max_abs_diff": {
+      "opera_rmse": 0.0011455042242674018,
+      "SAMPL6": 0.0221376626889227,
+      "SAMPL9": 0.019217289151379435
+    },
+    "per_record": [
+      {
+        "split": 4,
+        "tree": "xgb_base",
+        "variant": "pretrained/all-concat",
+        "opera_rmse": 0.0011455042242674018,
+        "SAMPL6": 0.004611597015612645,
+        "SAMPL9": 0.004852863546147779
+      },
+      {
+        "split": 4,
+        "tree": "xgb_base",
+        "variant": "pretrained/gated",
+        "opera_rmse": 0.0002987825925055976,
+        "SAMPL6": 0.014833284444258632,
+        "SAMPL9": 5.4966515233401125e-05
+      },
+      {
+        "split": 4,
+        "tree": "xgb_base",
+        "variant": "pretrained/norm+att",
+        "opera_rmse": 1.1312261196660955e-05,
+        "SAMPL6": 0.001588626335770893,
+        "SAMPL9": 0.019217289151379435
+      },
+      {
+        "split": 4,
+        "tree": "xgb_l2n2400",
+        "variant": "pretrained/all-concat",
+        "opera_rmse": 0.00044698471314114085,
+        "SAMPL6": 0.0027560761222908403,
+        "SAMPL9": 0.001690000583572382
+      },
+      {
+        "split": 4,
+        "tree": "xgb_l2n2400",
+        "variant": "pretrained/gated",
+        "opera_rmse": 0.0006405070099331223,
+        "SAMPL6": 0.003374740053598002,
+        "SAMPL9": 0.006161943924350766
+      },
+      {
+        "split": 4,
+        "tree": "xgb_l2n2400",
+        "variant": "pretrained/norm+att",
+        "opera_rmse": 0.0001398433931848464,
+        "SAMPL6": 0.0023030430073179287,
+        "SAMPL9": 0.001942663554666657
+      },
+      {
+        "split": 4,
+        "tree": "xgb_lr02n1200",
+        "variant": "pretrained/all-concat",
+        "opera_rmse": 3.8098152987386946e-06,
+        "SAMPL6": 0.0003034733667175993,
+        "SAMPL9": 0.0024943747139474226
+      },
+      {
+        "split": 4,
+        "tree": "xgb_lr02n1200",
+        "variant": "pretrained/gated",
+        "opera_rmse": 0.000511536254202305,
+        "SAMPL6": 0.0221376626889227,
+        "SAMPL9": 0.011728689180003027
+      },
+      {
+        "split": 4,
+        "tree": "xgb_lr02n1200",
+        "variant": "pretrained/norm+att",
+        "opera_rmse": 0.0006811178486178515,
+        "SAMPL6": 0.002399114242136402,
+        "SAMPL9": 0.0007155492797642493
+      }
+    ]
+  },
+  "merged_file": "/home/share/zhouych/macemol/logp/finalminimax/hpo_tree_corr5_3000_merged_results.jsonl",
+  "canonical_file": "/home/share/zhouych/macemol/logp/finalminimax/hpo_tree_corr5_3000_results.jsonl"
+}

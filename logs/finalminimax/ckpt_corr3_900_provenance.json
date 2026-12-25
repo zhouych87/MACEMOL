@@ -1,0 +1,31 @@
+{
+  "selected_run": {
+    "anchor": "v7d_10split_randinit_results.jsonl",
+    "anchor_mtime": "2026-10-11 17:33",
+    "size_class": 745395762,
+    "splits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "files": {
+      "0": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_7fd448a5.pt",
+      "1": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_df314154.pt",
+      "2": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_09e78255.pt",
+      "3": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_8ae6bf17.pt",
+      "4": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_4359e459.pt",
+      "5": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_7b137808.pt",
+      "6": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_dc661c09.pt",
+      "7": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_1de9bf0d.pt",
+      "8": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_4a86b938.pt",
+      "9": "/home/share/zhouych/macemol/logp/v7dv9models/best_model_v7d_4307cf76.pt"
+    }
+  }
+}

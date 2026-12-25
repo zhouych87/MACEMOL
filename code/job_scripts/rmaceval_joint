@@ -1,0 +1,26 @@
+#!/bin/bash
+#############################
+#SBATCH -J macejoint
+#SBATCH -p gpu
+#SBATCH --gres=gpu:RTX4090:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### Joint validation: corr=4 checkpoints x round-2 trees ######
+# completes the 2x2 grid (corr 3/4 x default/lr02n1200/l2n2400 trees);
+# l2n2400 on corr=4 is the combined recipe under test
+python -u hpo_tree_sweep.py --device cuda --corr 4 \
+    --splits 0 1 2 3 4 5 6 7 8 9 \
+    --trees xgb_l2n2400 xgb_lr02n1200 xgb_base \
+    --results hpo_tree_joint_results.jsonl
+
+date

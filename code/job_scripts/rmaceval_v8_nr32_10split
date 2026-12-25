@@ -1,0 +1,27 @@
+#!/bin/bash
+#############################
+#SBATCH -J v8nr32val
+#SBATCH -p gpu
+#SBATCH --gres=gpu:RTX3090:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+##### v8 winner 10-split validation: 128ch_nr32_cut4.0 #####
+# splits 0-2 were used for selection; splits 3-9 are fresh -> clean
+# held-out estimate, paired against the corr4|xgb_l2n2400|gated baseline
+# (hpo_tree_joint_results.jsonl) on the same splits.
+# separate results file: job 5365 appends to v8hpo_results.jsonl
+python -u v8hpo.py --device cuda --backend e3nn \
+    --only 128ch_nr32_cut4.0 --splits 3 4 5 6 7 8 9 \
+    --results v8hpo_nr32_cut4_10split.jsonl
+
+date

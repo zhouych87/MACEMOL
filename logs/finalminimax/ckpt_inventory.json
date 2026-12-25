@@ -1,0 +1,394 @@
+{
+ "best_model_v7d_033dbd55.pt": {
+  "corr": 4,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_09e78255.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_0aff8f54.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_1181fc72.pt": {
+  "corr": 3,
+  "split": 6,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_14e0208b.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_152de110.pt": {
+  "corr": 4,
+  "split": 9,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_1c16a388.pt": {
+  "corr": 3,
+  "split": 4,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_1de9bf0d.pt": {
+  "corr": 3,
+  "split": 7,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_25b4cbb6.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_28856074.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_28db3044.pt": {
+  "corr": 3,
+  "split": 6,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_2c029c8b.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_2d2224fe.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_2dd7b16c.pt": {
+  "corr": 3,
+  "split": 9,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_2fb2f790.pt": {
+  "corr": 4,
+  "split": 4,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_3671e5de.pt": {
+  "corr": 4,
+  "split": 7,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_382dea16.pt": {
+  "corr": 3,
+  "split": 8,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_4307cf76.pt": {
+  "corr": 3,
+  "split": 9,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_4359e459.pt": {
+  "corr": 3,
+  "split": 4,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_4a86b938.pt": {
+  "corr": 3,
+  "split": 8,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_4ed3cfbc.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_514c32ef.pt": {
+  "corr": 4,
+  "split": 8,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_54c38d49.pt": {
+  "corr": 3,
+  "split": 7,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_655e3164.pt": {
+  "corr": 3,
+  "split": 5,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_67f65724.pt": {
+  "corr": 3,
+  "split": 8,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_68b5a064.pt": {
+  "corr": 3,
+  "split": 4,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_7b137808.pt": {
+  "corr": 3,
+  "split": 5,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_7bf16483.pt": {
+  "corr": 3,
+  "split": 5,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_7cc39f59.pt": {
+  "corr": 3,
+  "split": 3,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_7fd448a5.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_89f42636.pt": {
+  "corr": 4,
+  "split": 5,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_8ae6bf17.pt": {
+  "corr": 3,
+  "split": 3,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_8c6f7567.pt": {
+  "corr": 3,
+  "split": 7,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_8c778b52.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_9bd0931a.pt": {
+  "corr": 3,
+  "split": 3,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_a824754c.pt": {
+  "corr": 3,
+  "split": 7,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_ad4529bc.pt": {
+  "corr": 3,
+  "split": 3,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_b2c78d43.pt": {
+  "corr": 4,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_b52e1b9c.pt": {
+  "corr": 3,
+  "split": 9,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_b630a4c2.pt": {
+  "corr": 4,
+  "split": 6,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_b69552c8.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_bb05b7ba.pt": {
+  "corr": 3,
+  "split": 6,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_bb0817ec.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_bb6443ed.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_be710cae.pt": {
+  "corr": 3,
+  "split": 8,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_bff84302.pt": {
+  "corr": 3,
+  "split": 9,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_dc661c09.pt": {
+  "corr": 3,
+  "split": 6,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_dddd3e55.pt": {
+  "corr": 3,
+  "split": 4,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_df314154.pt": {
+  "corr": 3,
+  "split": 1,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_e5c70a8b.pt": {
+  "corr": 3,
+  "split": 5,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_ea00b192.pt": {
+  "corr": 4,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_eeffdfb9.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_f1e33922.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_f2fff34f.pt": {
+  "corr": 3,
+  "split": 0,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_f92b2485.pt": {
+  "corr": 4,
+  "split": 3,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ },
+ "best_model_v7d_fa968acc.pt": {
+  "corr": 3,
+  "split": 2,
+  "steps": null,
+  "k": null,
+  "scheme": null
+ }
+}

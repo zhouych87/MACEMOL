@@ -1,0 +1,29 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 模型权重：每个 .pt 约 745 MB，超过 GitHub 单文件 100 MB 上限（见 README §2.3）
+*.pt
+*.pth
+
+# 派生数据与缓存（可由脚本重建，不入库）
+conformers_*.npz
+*.npy
+xgb_model.json
+random_forest_model.joblib
+
+# 图像产物：运行脚本时生成
+*.png
+
+# 本地重跑产生的作业输出（注意：仓库 logs/ 下已收录的历史作业日志不受影响）
+/slurm-*.out
+/macev6-*.sout
+/macev6-*.serr
+
+# 归档备份：仅保留 README 中特意说明的那一份
+*.bak
+*.orig_before*
+!code/finalminimax/train_eval_v7d_10split.py.bak_preoom

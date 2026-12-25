@@ -1,0 +1,30 @@
+{
+ "nodes": {
+  "node18": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB"
+  ],
+  "node19": [
+   "No devices were found"
+  ],
+  "node20": [
+   "Tesla V100-SXM2-32GB, 32768 MiB"
+  ],
+  "node21": [
+   "NVIDIA GeForce RTX 3090, 24576 MiB",
+   "NVIDIA GeForce RTX 3080, 10240 MiB",
+   "NVIDIA GeForce RTX 4090, 49140 MiB"
+  ],
+  "node22": [
+   "Tesla V100-SXM2-32GB, 32768 MiB"
+  ],
+  "node23": [
+   "Tesla V100-PCIE-32GB, 32768 MiB"
+  ],
+  "node24": [
+   "Tesla V100-SXM2-16GB, 16384 MiB"
+  ],
+  "node25": [
+   "Tesla V100-SXM2-16GB, 16384 MiB"
+  ]
+ }
+}

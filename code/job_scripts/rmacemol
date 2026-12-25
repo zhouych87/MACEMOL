@@ -1,0 +1,62 @@
+#!/bin/bash
+#############################
+#SBATCH -J macemolv7
+#SBATCH -p gpu
+#SBATCH --gres=gpu:RTX4090:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=720:00:00
+#SBATCH -o %x-%j.sout
+#SBATCH -e %x-%j.serr
+#############################
+
+export FI_PROVIDER=tcp
+export OMP_NUM_THREADS=1
+source ~/.bashrc
+
+# reduce PyTorch CUDA memory fragmentation for large supercell forwards
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+# cuDNN 自动调优（对固定输入尺寸的卷积加速）
+export TORCH_CUDNN_V8_API_ENABLED=1
+
+# maceiso env: MACE 0.3.16 (PyPI) + MACE-LES monkey-patch
+conda activate /home/share/zhouych/cof/maceiso
+#./run.sh
+
+###v7 grid search (fixed: bessel/gated/corr3, 9:1 split; full 108-combo grid over hidden_irreps, n_radial, cutoff, radial_hidden) ######
+# resume via v7_hpo_results.jsonl (4 configs already done)
+#python -u train_logp_v7.py --device cuda --backend e3nn --steps 900 --batch 32 --layers 4 --conformers 3 --atom-budget 2500 --max-hours 110
+
+#python -u eval_v7b_sampl.py --device cuda --backend e3nn
+
+python -u train_logp_v7c.py --device cuda --backend e3nn
+
+#python -u train_logp_v7.py --device cuda --backend cueq --steps 900 --batch 32 --layers 4 --conformers 3 --atom-budget 2500 --max-hours 110
+
+
+
+###v6 full HPO (hidden_irreps, n_radial, cutoff, radial_hidden, radial_basis, pooling, correlation) ######
+# stage1: 64 random configs -> stage2: 2 refine rounds -> stage3: top-3 x seeds {1,2}; resume via v6_hpo_results.jsonl
+#python -u train_logp_v6.py --device cuda --backend e3nn --steps 900 --batch 32 --layers 4 --conformers 3 --atom-budget 2500 --n-random 64 --refine-rounds 2 --final-seeds 1,2 --max-hours 110
+
+###v4 param sweep (cutoff, n_radial) + OOM fix, no SAMPL test ######
+# stage 1: cutoff sweep at n_radial=8; stage 2: n_radial sweep at best cutoff
+#python -u train_logp_v4.py --device cuda --backend e3nn --steps 900 --batch 32 --layers 4 --conformers 3 --atom-budget 2500 --cutoffs 4,4.5,5,5.5,6 --n-radials 4,8,16
+
+#python -u train_logp_v3.py --device cuda  --backend e3nn --steps 900  --batch 32 --layers 4 --conformers 3  --atom-budget 2500
+
+#python -u train_logp_v4.py --device cuda --steps 900 --batch 32 --layers 4 --conformers 3
+# 之后只重跑 SAMPL 测试（复用已存的 best_model.pt）
+#python -u train_logp_v4.py --device cuda --skip-train
+
+
+
+#CUTOFF test 
+# 默认扫描 3,4,5,6,7,8 Å（每个 cutoff 约 v3 单次成本，GPU 上全 sweep 约 1 小时）
+#python -u train_logp_v5.py --device cuda --cutoffs 3,4,5,6,7,8
+
+# 也可任意指定，如细扫
+#python -u train_logp_v5.py --device cuda --cutoffs 4.5,5,5.5,6
+

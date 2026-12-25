@@ -1,0 +1,10 @@
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_f6def82e.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_4ab1e108.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_194ccbe6.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_66c194f9.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_de699fb0.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_00ff2f2d.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_8529170a.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_6c90de19.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_f31579ac.pt
+/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_1919e212.pt

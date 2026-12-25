@@ -1,0 +1,78 @@
+{
+  "campaign": "corr=4 / 900 steps, ten splits",
+  "generated": "2026-12-08 00:14:03",
+  "min_mtime": 1796630000.0,
+  "entries": [
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_f6def82e.pt",
+      "file": "best_model_v7d_f6def82e.pt",
+      "split": 0,
+      "corr": 4,
+      "mtime": "2026-12-07 16:37:24"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_4ab1e108.pt",
+      "file": "best_model_v7d_4ab1e108.pt",
+      "split": 1,
+      "corr": 4,
+      "mtime": "2026-12-07 17:21:20"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_194ccbe6.pt",
+      "file": "best_model_v7d_194ccbe6.pt",
+      "split": 2,
+      "corr": 4,
+      "mtime": "2026-12-07 18:05:33"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_66c194f9.pt",
+      "file": "best_model_v7d_66c194f9.pt",
+      "split": 3,
+      "corr": 4,
+      "mtime": "2026-12-07 18:49:45"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_de699fb0.pt",
+      "file": "best_model_v7d_de699fb0.pt",
+      "split": 4,
+      "corr": 4,
+      "mtime": "2026-12-07 19:33:04"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_00ff2f2d.pt",
+      "file": "best_model_v7d_00ff2f2d.pt",
+      "split": 5,
+      "corr": 4,
+      "mtime": "2026-12-07 20:24:32"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_8529170a.pt",
+      "file": "best_model_v7d_8529170a.pt",
+      "split": 6,
+      "corr": 4,
+      "mtime": "2026-12-07 21:08:12"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_6c90de19.pt",
+      "file": "best_model_v7d_6c90de19.pt",
+      "split": 7,
+      "corr": 4,
+      "mtime": "2026-12-07 21:53:20"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_f31579ac.pt",
+      "file": "best_model_v7d_f31579ac.pt",
+      "split": 8,
+      "corr": 4,
+      "mtime": "2026-12-07 22:37:32"
+    },
+    {
+      "path": "/home/share/zhouych/macemol/logp/finalminimax/best_model_v7d_1919e212.pt",
+      "file": "best_model_v7d_1919e212.pt",
+      "split": 9,
+      "corr": 4,
+      "mtime": "2026-12-07 23:21:46"
+    }
+  ],
+  "rejected": []
+}

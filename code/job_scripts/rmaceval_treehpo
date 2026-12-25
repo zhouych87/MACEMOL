@@ -1,0 +1,22 @@
+#!/bin/bash
+#############################
+#SBATCH -J macehpotree
+#SBATCH -p gpu
+#SBATCH --gres=gpu:V100G32:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### Stage-1 HPO: tree-layer sweep on frozen 3000-step descriptors ######
+# 15 tree configs x 3 variants x 3 splits; select on OPERA test, SAMPL paired
+python -u hpo_tree_sweep.py --device cuda --splits 0 1 2
+
+date

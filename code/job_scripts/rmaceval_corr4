@@ -1,0 +1,25 @@
+#!/bin/bash
+#############################
+#SBATCH -J macev7corr4
+#SBATCH -p gpu
+#SBATCH --gres=gpu:RTX4090:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### HPO round-2: correlation=4 (higher body order) ######
+# 10 splits, paired against v7d_steps3000 (correlation=3) same splits
+python -u train_eval_v7d_10split.py --device cuda --backend e3nn \
+    --steps 3000 --n-splits 10 --correlation 4 \
+    --results v7d_corr4_results.jsonl \
+    --summary v7d_corr4_summary.csv
+
+date

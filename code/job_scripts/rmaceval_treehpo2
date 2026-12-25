@@ -1,0 +1,25 @@
+#!/bin/bash
+#############################
+#SBATCH -J macehpotree2
+#SBATCH -p gpu
+#SBATCH --gres=gpu:V100G32:1
+#SBATCH --qos=normal
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=24
+
+hostname
+date
+
+source ~/.bashrc
+conda activate /home/share/zhouych/cof/maceiso
+
+cd /home/share/zhouych/macemol/logp
+
+###### Stage-1 HPO validation: top tree configs on splits 3-9 ######
+# completes the 10-split paired evaluation of the 3-split sweep winner
+# (xgb_lr02n1200) and the two runner-ups, paired against v7d_steps3000
+python -u hpo_tree_sweep.py --device cuda --splits 3 4 5 6 7 8 9 \
+    --trees xgb_lr02n1200 xgb_mcw5 xgb_base \
+    --results hpo_tree_val_results.jsonl
+
+date
