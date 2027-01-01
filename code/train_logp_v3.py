@@ -31,6 +31,7 @@ Usage
     python train_logp_v3.py --limit 200 --steps 10         # smoke test
 """
 
+import os
 import argparse
 import gc
 import hashlib
@@ -46,6 +47,10 @@ import matplotlib.pyplot as plt
 
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -117,7 +122,8 @@ def build_or_load_cache(smiles, y, k, base_seed=42):
         "\n".join(smiles).encode() + f"|k={k}".encode()
     ).hexdigest()[:16]
 
-    cache = HERE / f"conformers_opera_k{k}.npz"
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache = CACHE_DIR / f"conformers_opera_k{k}.npz"
 
     if cache.exists():
         data = np.load(cache, allow_pickle=False)
@@ -519,7 +525,7 @@ def evaluate_external(model, MLmodel, variant, k, device,
     """
 
     for name in ("SAMPL6", "SAMPL9"):
-        csv_path = HERE / f"{name}_molecules.csv"
+        csv_path = DATA_DIR / f"{name}_molecules.csv"
         if not csv_path.exists():
             print(f"\n{name}: {csv_path} not found, skipped",
                   flush=True)
@@ -693,7 +699,7 @@ def fit_trees(X_train, y_train, X_test, y_test, seed=0):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=str(HERE / "opera.csv"))
+    parser.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--steps", type=int, default=900)
     parser.add_argument("--batch", type=int, default=32)

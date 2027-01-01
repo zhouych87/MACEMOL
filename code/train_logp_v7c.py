@@ -78,6 +78,7 @@ Usage
         # the summary
 """
 
+import os
 import argparse
 import copy
 import gc
@@ -94,6 +95,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -903,7 +908,7 @@ def run_config(cfg, init_seed, groups, y, splits, args, device,
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=str(HERE / "opera.csv"))
+    parser.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--steps", type=int, default=900)
     parser.add_argument("--batch", type=int, default=32)

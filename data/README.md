@@ -26,5 +26,11 @@ Notes:
 - The conformer cache `conformers_opera_k3.npz` (26 MB) is **not included**: it is generated on the
   fly by `embed_3d` in `code/train_logp.py` using RDKit ETKDGv3 + MMFF, and is rebuilt automatically on
   the first run.
-- If you would rather publish code and logs only, simply delete this directory: the scripts read the
-  files from their working directory.
+- The scripts look for these CSV files in `../data/` relative to `code/` (or in the directory given by
+  the `MACEMOL_DATA_DIR` environment variable). Conformer caches are written to `data/cache/` (override with
+  `MACEMOL_CACHE_DIR`).
+- Subdirectories of `data/`:
+  - `supplementary_csv/` — all 19 machine-readable supplementary CSV tables (`S0_*.csv` … `S17_*.csv`; CSV file-number
+    prefixes are independent of SI table numbers).
+  - `MACEMOL_supplementary_tables.xlsx` — a single workbook containing all 19 CSV tables as worksheets, with an index sheet.
+  - `results/` — archived run logs (`.jsonl`, `.csv`, `.json`), checkpoint provenance manifests, and SLURM logs supporting the reported tables.

@@ -11,6 +11,7 @@ Usage:
   python -u hpo_tree_sweep.py --splits 0 1 2 [--trees xgb_base rf_base]
 """
 
+import os
 import argparse
 import hashlib
 import json
@@ -20,6 +21,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -99,7 +104,7 @@ def load_model(cfg, ckpt, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=str(HERE / "opera.csv"))
+    ap.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--splits", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--conformers", type=int, default=3)

@@ -30,6 +30,7 @@ Usage
     python eval_v7_sampl.py --device cpu --limit 200   # smoke test
 """
 
+import os
 import argparse
 import ast
 import hashlib
@@ -39,6 +40,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -142,7 +147,7 @@ def fit_models(X_train, y_train, seed=0):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=str(HERE / "opera.csv"))
+    parser.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--test-size", type=float, default=0.1,
                         help="must match the v7 training split (0.1)")
@@ -351,7 +356,7 @@ def main():
     }
 
     for name in ("SAMPL6", "SAMPL9"):
-        csv_path = HERE / f"{name}_molecules.csv"
+        csv_path = DATA_DIR / f"{name}_molecules.csv"
         if not csv_path.exists():
             print(f"{name}: {csv_path} not found, skipped",
                   flush=True)

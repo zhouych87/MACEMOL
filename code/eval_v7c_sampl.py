@@ -53,6 +53,7 @@ Usage
         # still prints the summary
 """
 
+import os
 import argparse
 import csv
 import gc
@@ -64,6 +65,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -369,7 +374,7 @@ def eval_one_model(rec, ctx):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=str(HERE / "opera.csv"))
+    parser.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     parser.add_argument("--limit", type=int, default=0,
                         help="smoke test: keep only the first N "
                              "OPERA molecules")
@@ -472,7 +477,7 @@ def main():
 
     sampl = {}
     for name in ("SAMPL6", "SAMPL9"):
-        csv_path = HERE / f"{name}_molecules.csv"
+        csv_path = DATA_DIR / f"{name}_molecules.csv"
         if not csv_path.exists():
             print(f"{name}: {csv_path} not found, skipped",
                   flush=True)

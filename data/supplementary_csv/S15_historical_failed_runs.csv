@@ -1,0 +1,2 @@
+development_round,source_file,cutoff,n_rad,r_hid,basis,pooling,corr,hidden_irreps,variant,ckpt,backend,opera_RMSE,opera_MAE,opera_R2,refit_XGB_RMSE,sanity_diff,S_mean_XGB_RMSE,S6_XGB_RMSE,S6_XGB_MAE,S6_XGB_R2,S6_RF_RMSE,S6_RF_MAE,S6_RF_R2,S6_e2e_RMSE,S6_e2e_MAE,S6_e2e_R2,S6_e2e_head,S9_XGB_RMSE,S9_XGB_MAE,S9_XGB_R2,S9_RF_RMSE,S9_RF_MAE,S9_RF_R2,S9_e2e_RMSE,S9_e2e_MAE,S9_e2e_R2,S9_e2e_head,time_s,error
+18_scaleup,v7c_sampl_summary.csv,,32,512,,,,128x0e + 128x1o + 128x2e,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Input X contains infinity or a value too large for dtype('float32').

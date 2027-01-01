@@ -26,6 +26,7 @@ Usage
     python train_logp.py --limit 200    # quick smoke test
 """
 
+import os
 import argparse
 import csv
 import sys
@@ -33,6 +34,10 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MACEMOL_DATA_DIR", str(HERE.parent / "data")))
+if not (DATA_DIR / "opera.csv").exists():
+    DATA_DIR = HERE
+CACHE_DIR = Path(os.environ.get("MACEMOL_CACHE_DIR", str(DATA_DIR / "cache")))
 sys.path.insert(0, str(HERE / "libs"))
 sys.path.insert(0, str(HERE))
 
@@ -224,7 +229,7 @@ def evaluate(name, y_true, y_pred):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=str(HERE / "opera.csv"))
+    parser.add_argument("--csv", default=str(DATA_DIR / "opera.csv"))
     parser.add_argument("--limit", type=int, default=0,
                         help="use only the first N molecules (testing)")
     parser.add_argument("--test-size", type=float, default=0.2)

@@ -1,12 +1,19 @@
-# Core (install torch matching your CUDA first, e.g.:
-#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# Install PyTorch matching your CUDA driver first, e.g.:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu118
 torch>=2.0
-e3nn>=0.5.1
+e3nn>=0.4.4,<0.6
 numpy
+scipy
 scikit-learn
 xgboost
 rdkit
+pandas
+joblib
+matplotlib
+openpyxl
 
-# Optional accelerations (NVIDIA GPU recommended)
-# pip install cuequivariance-torch   # --backend cueq kernels
-# pip install torch-cluster          # fast radius graph construction
+# Optional accelerations (NVIDIA GPU):
+# pip install cuequivariance-torch torch-cluster
+
+# Optional dependencies for code/opt3d/libset.py only (not used by train_eval.py):
+# pip install pyscf openbabel-wheel

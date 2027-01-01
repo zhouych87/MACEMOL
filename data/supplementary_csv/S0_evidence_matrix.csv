@@ -1,0 +1,14 @@
+claim_or_table,primary_sources,split_protocol,statistical_scope
+Final OPERA/SAMPL6/SAMPL9 10-split metrics,hpo_tree_joint_results.jsonl,10,mean and sample SD of per-split metrics
+Final external ensemble metrics,hpo_tree_joint_results.jsonl + SAMPL6/9_molecules.csv,10,metrics of mean prediction; not mean RMSE
+Final per-molecule errors,hpo_tree_joint_results.jsonl + SAMPL6/9_molecules.csv,10,stored predictions rounded to 4 decimals
+Tree/readout selection,hpo_tree_joint_results.jsonl,10,paired frozen corr4 checkpoints
+Correlation-3 comparison,hpo_tree_results.jsonl; hpo_tree_val_results.jsonl; hpo_tree_r2_results.jsonl,10,same l2n2400 gated tree/readout
+Correlation order x pretraining budget factorial,hpo_tree_corr3_900_results.jsonl; hpo_tree_corr4_900_results.jsonl; hpo_tree_r2_results.jsonl; hpo_tree_joint_results.jsonl,10,"complete 2 x 2 factorial, same regressor and readout in every cell; selection rule fixed before the cells were inspected"
+Architecture HPO,v8hpo_results.jsonl; v8hpo_nr32_cut4_10split.jsonl,3 or 10,three-split screen; winner completed to ten
+RDKit feature augmentation,tier_a_results.jsonl,10,paired to internal hist-tree base
+phys9 atom augmentation,finalminimax/phys9_results.jsonl,10,"paired to the final recipe on the same 10 splits; splits 0-6 trained on a V100 (32 GB), splits 7-9 on an RTX 4090 (48 GB)"
+Conformer/cutoff screens,v7d_k1_results.jsonl; v7d_k5_screen_results.jsonl; v7d_cut4_screen_results.jsonl,10/3/3,exploratory; base XGB; not final recipe
+OPT3D comparator,opt3d/opt3d_10split_results.jsonl,10,separate OPT3D training pipeline
+Historical architecture screen,v7_sampl_summary.csv; v7c_sampl_summary.csv,1 per architecture,single-split model-development history; not final performance
+Model/training protocol,MACE_Mol.py; train_logp_v7c.py; finalminimax/train_eval_v7d_10split.py; finalminimax/tree_sweep_finalminimax.py,n/a,implementation-audited

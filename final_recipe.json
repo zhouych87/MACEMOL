@@ -55,22 +55,22 @@
     "sampl9_ensemble_rmse": 0.8969
   },
   "source_files": {
-    "backbone_config": "code/finalminimax/train_eval_v7d_10split.py (CFG)",
-    "tree_configs": "code/finalminimax/tree_sweep_finalminimax.py (xgb_l2n2400)",
-    "selection": "code/finalminimax/select_final_recipe.py",
-    "reported_cell_log": "logs/hpo_tree_joint_results.jsonl",
-    "backbone_log": "logs/v7d_corr4_results.jsonl",
-    "summary": "logs/finalminimax/finalminimax_summary.json"
+    "backbone_config": "code/train_eval_v7d_10split.py (CFG)",
+    "tree_configs": "code/tree_sweep_finalminimax.py (xgb_l2n2400)",
+    "selection": "code/select_final_recipe.py",
+    "reported_cell_log": "data/results/hpo_tree_joint_results.jsonl",
+    "backbone_log": "data/results/v7d_corr4_results.jsonl",
+    "summary": "data/results/finalminimax/finalminimax_summary.json"
   },
   "weights": {
     "included": false,
     "reason": "each .pt checkpoint is ~745 MB, above the GitHub 100 MB per-file limit",
     "regenerate_with": "code/job_scripts/rmaceval_corr4 (backbone) then code/job_scripts/rmaceval_joint (tree sweep)",
     "checkpoint_manifests": [
-      "logs/finalminimax/ckpt_identity.json",
-      "logs/finalminimax/ckpt_inventory.json",
-      "logs/finalminimax/ckpt_corr4_900.txt",
-      "logs/finalminimax/ckpt_corr4_900_provenance.json"
+      "data/results/finalminimax/ckpt_identity.json",
+      "data/results/finalminimax/ckpt_inventory.json",
+      "data/results/finalminimax/ckpt_corr4_900.txt",
+      "data/results/finalminimax/ckpt_corr4_900_provenance.json"
     ]
   }
 }
